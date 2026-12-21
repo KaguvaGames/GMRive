@@ -1,0 +1,15 @@
+[
+  {"name": "shapes", "file": "gmrive_test.riv", "artboard": "Shapes", "width": 200, "height": 200},
+  {"name": "slide", "file": "gmrive_test.riv", "artboard": "Shapes", "width": 200, "height": 200, "steps": [["speed", 2], 0, 0.25]},
+  {"name": "pressed", "file": "gmrive_test.riv", "artboard": "Shapes", "width": 300, "height": 200, "steps": [["down", 150, 50], 0.1, 0.1]},
+  {"name": "text", "file": "gmrive_test.riv", "artboard": "Text", "width": 600, "height": 200},
+  {"name": "data", "file": "gmrive_test.riv", "artboard": "Data", "width": 400, "height": 200, "bind": {"health": 60, "title": "Zoe"}, "steps": [0.1]},
+  {"name": "pictures", "file": "gmrive_test.riv", "artboard": "Pictures", "width": 128, "height": 64},
+  {"name": "nested", "file": "gmrive_test.riv", "artboard": "Nested", "width": 200, "height": 200, "steps": [0.1]},
+  {"name": "bones", "file": "gmrive_test.riv", "artboard": "Bones", "width": 200, "height": 200},
+  {"name": "button", "file": "gmrive_button.riv", "width": 640, "height": 220, "steps": [["move", 160, 50], 0.1, 0.2]},
+  {"name": "hero", "file": "gmrive_hero.riv", "width": 512, "height": 512, "steps": [["happy", true], ["move", 390, 100], 0.05, 0.5]},
+  {"name": "run", "file": "gmrive_hero.riv", "width": 300, "height": 400, "fit": "cover", "steps": [["speed", 100], 0.05, 0.6]},
+  {"name": "health", "file": "gmrive_health.riv", "width": 420, "height": 110, "bind": {"health": 45, "title": "Hero"}, "steps": [0.1]},
+  {"name": "loading", "file": "gmrive_loading.riv", "width": 240, "height": 240, "steps": [["progress", 70], 0.05, 0.4]}
+]

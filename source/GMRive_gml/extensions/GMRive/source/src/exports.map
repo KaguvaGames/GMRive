@@ -1,0 +1,1 @@
+{ global: __EXT_NATIVE__*; Java_*; JNI_OnLoad; local: *; };

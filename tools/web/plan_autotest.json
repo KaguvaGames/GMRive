@@ -1,0 +1,44 @@
+{
+ "timeout": 1200000,
+ "steps": [
+  {
+   "until": "RV: shot menu|exception",
+   "timeout": 900000
+  },
+  {
+   "shot": "menu"
+  },
+  {
+   "until": "RV: shot hero|exception",
+   "timeout": 900000
+  },
+  {
+   "shot": "hero"
+  },
+  {
+   "until": "RV: shot health|exception",
+   "timeout": 900000
+  },
+  {
+   "shot": "health"
+  },
+  {
+   "until": "RV: shot loading|exception",
+   "timeout": 900000
+  },
+  {
+   "shot": "loading"
+  },
+  {
+   "until": "RV: shot crowd|exception",
+   "timeout": 900000
+  },
+  {
+   "shot": "crowd"
+  },
+  {
+   "until": "RESULT=|exception",
+   "timeout": 300000
+  }
+ ]
+}

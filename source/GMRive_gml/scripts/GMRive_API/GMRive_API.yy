@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMRive_API",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMRive_API",
+  "parent":{
+    "name":"GMRive",
+    "path":"folders/GMRive.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

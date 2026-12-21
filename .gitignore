@@ -1,0 +1,11 @@
+# build trees
+**/source/out/
+**/source/build/
+output/
+# left beside the library by the Windows build
+source/GMRive_gml/extensions/GMRive/*.pdb
+source/GMRive_gml/extensions/GMRive/*.lib
+source/GMRive_gml/extensions/GMRive/*.exp
+.DS_Store
+__pycache__/
+_work/

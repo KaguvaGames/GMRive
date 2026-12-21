@@ -1,0 +1,230 @@
+[gml_api]
+module GMRive;
+
+// GMRive: plays Rive files (.riv) in GameMaker. Rive's own open source runtime does the animating and the drawing.
+// Not made, endorsed by or connected with Rive.
+//
+// A file holds artboards, timelines ("animations") and state machines. A player is one artboard of a file at work: make as
+// many players of a file as you like. Files and players are numbers above 0, never used twice.
+//
+// Functions with two underscores in front are used by scripts/GMRive_Tools, not by games.
+
+// Result of functions that change something: Ok, or what went wrong. rive_last_error() says it in words
+[global, bind = typed_gml]
+enum RiveError : int32
+{
+    Ok = 0,
+    NotReady = -1,         // rive_init was not called, is not finished (HTML5) or failed
+    InvalidHandle = -2,    // no such file or player (any more)
+    NotFound = -3,         // no artboard, input, text... of that name
+    WrongType = -4,        // a number where a text is needed...
+    InvalidData = -5,      // the file is damaged, or not a .riv
+    InvalidArgument = -6,
+    NotSupported = -7,     // not on this device or platform
+    Graphics = -8          // the graphics card or its driver refused
+}
+
+// How a picture fits in a rectangle, as in Rive
+[global, bind = typed_gml]
+enum RiveFit : int32
+{
+    Fill = 0,          // stretched
+    Contain = 1,       // all of it can be seen
+    Cover = 2,         // no empty space: the rest is cut off
+    FitWidth = 3,
+    FitHeight = 4,
+    None = 5,          // its own size
+    ScaleDown = 6,     // as Contain, but never bigger than its own size
+    Layout = 7         // the artboard gets the size of the rectangle: for files made with Rive's layouts
+}
+
+// Kinds of inputs of a state machine
+[global, bind = typed_gml]
+enum RiveInput : int32
+{
+    None = 0,
+    Number = 1,
+    Bool = 2,
+    Trigger = 3
+}
+
+// Kinds of values in a view model
+[global, bind = typed_gml]
+enum RiveData : int32
+{
+    None = 0,
+    String = 1,
+    Number = 2,
+    Bool = 3,
+    Color = 4,
+    List = 5,
+    Enum = 6,
+    Trigger = 7,
+    ViewModel = 8,
+    Integer = 9,
+    ListIndex = 10,
+    Image = 11,
+    Artboard = 12,
+    Font = 13
+}
+
+// State of a file (rive_file_get_state)
+[global, bind = typed_gml]
+enum RiveFileState : int32
+{
+    None = 0,          // no such file
+    Loading = 1,
+    Ready = 2,
+    Failed = 3
+}
+
+// What rive_player_node_set and rive_player_node_get read
+[global, bind = typed_gml]
+enum RiveNode : int32
+{
+    X = 0,             // of nodes and root bones
+    Y = 1,
+    Rotation = 2,      // degrees, clockwise
+    ScaleX = 3,
+    ScaleY = 4,
+    WorldX = 5,        // read only: its place on the artboard
+    WorldY = 6
+}
+
+// What a pointer does (rive_player_pointer)
+[global, bind = typed_gml]
+enum RivePointer : int32
+{
+    Move = 0,
+    Down = 1,
+    Up = 2,
+    Exit = 3           // it left the screen, or the rectangle
+}
+
+// Everything that Rive tells the game goes through this one function: scripts/GMRive_Tools hands it on
+function __rive_set_listener(callback : func) : int32;
+
+// GameMaker's Direct3D 11 device and context (Windows)
+function __rive_set_graphics(device : int64, context : int64) : int32;
+
+// Starts the renderer. folder: where HTML5 finds Rive's web runtime
+function __rive_init(folder : string) : int32;
+
+// Destroys all files and players and frees the renderer
+function rive_shutdown() : int32;
+
+// Whether files can be loaded and drawn. HTML5: some time after rive_init
+function rive_is_ready() : bool;
+
+// Version of GMRive
+function rive_get_version() : string;
+
+// Version of Rive's runtime in it
+function rive_get_runtime_version() : string;
+
+// Who draws, and on which graphics card
+function rive_get_renderer() : string;
+
+// What went wrong in the last call that failed
+function rive_last_error() : string;
+
+// size: bytes of a .riv from `offset` on. The buffer can be deleted right after
+function __rive_file_open([type_hint = buffer] data, offset : int32, size : int32) : int32;
+
+// Frees a file. Its players go on and keep what they need
+function rive_file_destroy(file : int32) : int32;
+
+// A RiveFileState
+function rive_file_get_state(file : int32) : int32;
+
+// JSON: what is in the file
+function __rive_file_describe(file : int32) : string;
+
+// A picture (PNG, JPEG, WebP) or a font (TTF, OTF) for an asset that is not inside the file
+function __rive_file_set_asset(file : int32, name : string, [type_hint = buffer] data, offset : int32, size : int32) : int32;
+
+// A player of a state machine. "" stands for the default ones. Returns 0 when it fails
+function rive_player_create(file : int32, artboard : string, state_machine : string) : int32;
+
+// A player of one timeline
+function rive_player_create_animation(file : int32, artboard : string, animation : string) : int32;
+
+function rive_player_destroy(player : int32) : int32;
+
+function rive_player_exists(player : int32) : bool;
+
+// Moves the player on by some seconds (delta_time / 1000000). Returns whether something still moves or changed: when it is
+// false the last picture is still right
+function rive_player_advance(player : int32, seconds : real) : bool;
+
+// A number that grows every time its picture changes
+function __rive_player_picture(player : int32) : real;
+
+// Size of the artboard
+function rive_player_get_width(player : int32) : real;
+
+function rive_player_get_height(player : int32) : real;
+
+// Another size, for artboards made with Rive's layouts
+function rive_player_set_size(player : int32, width : real, height : real) : int32;
+
+// The size from the file again
+function rive_player_reset_size(player : int32) : int32;
+
+// Input of a state machine. path: "" or the nested artboard it is in ("Menu/Button")
+function __rive_player_input_set(player : int32, name : string, path : string, value : real) : int32;
+
+function __rive_player_input_get(player : int32, name : string, path : string) : real;
+
+// A RiveInput; None: there is no such input
+function __rive_player_input_type(player : int32, name : string, path : string) : int32;
+
+// x, y: on the artboard. id: which finger, 0 to 31
+function rive_player_pointer(player : int32, pointer : int32, x : real, y : real, id : int32) : int32;
+
+// Whether something that listens to a press is at this place of the artboard
+function rive_player_hit_test(player : int32, x : real, y : real) : bool;
+
+function __rive_player_text_set(player : int32, name : string, path : string, text : string) : int32;
+
+function __rive_player_text_get(player : int32, name : string, path : string) : string;
+
+// Moves a node or bone (RiveNode). What the state machine animates is set again by the next rive_player_advance
+function rive_player_node_set(player : int32, name : string, what : int32, value : real) : int32;
+
+function rive_player_node_get(player : int32, name : string, what : int32) : real;
+
+// Lays a timeline over the player: at `time` seconds, mix 0 to 1. After rive_player_advance
+function rive_player_apply_animation(player : int32, animation : string, time : real, mix : real) : int32;
+
+// Seconds, of a player made with rive_player_create_animation
+function rive_player_get_time(player : int32) : real;
+
+function rive_player_set_time(player : int32, time : real) : int32;
+
+// Gives the player values from a view model. "" stands for the artboard's own view model and its default values
+function rive_player_bind(player : int32, view_model : string, instance : string) : int32;
+
+// A RiveData; None: there is no such value
+function rive_player_data_type(player : int32, path : string) : int32;
+
+function __rive_player_data_set_number(player : int32, path : string, value : real) : int32;
+
+function __rive_player_data_set_text(player : int32, path : string, value : string) : int32;
+
+function __rive_player_data_get_number(player : int32, path : string) : real;
+
+function __rive_player_data_get_text(player : int32, path : string) : string;
+
+function __rive_player_data_set_image(player : int32, path : string, [type_hint = buffer] data, offset : int32, size : int32) : int32;
+
+// Tells the player's callback every time this value changes
+function __rive_player_data_watch(player : int32, path : string) : int32;
+
+// Drawing: begin, players, end. The picture replaces what is on the current surface, which has to be width x height
+function __rive_draw_begin(width : int32, height : int32, color : int32, alpha : real) : int32;
+
+// The player's place: x = xx * artboard x + yx * artboard y + tx. The clip rectangle is in pixels
+function __rive_draw_player(player : int32, xx : real, xy : real, yx : real, yy : real, tx : real, ty : real, clip_x : real, clip_y : real, clip_width : real, clip_height : real) : int32;
+
+function __rive_draw_end() : int32;

@@ -1,0 +1,7 @@
+{"timeout": 780000, "width": 1280, "height": 720, "steps": [
+  {"until": "Application Surface created", "timeout": 600000}, {"wait": 6000}, {"shot": "click_menu"},
+  {"click": [640, 212]}, {"wait": 2500}, {"shot": "click_hero"},
+  {"click": [1050, 435]}, {"wait": 1800}, {"click": [1050, 555]}, {"wait": 1800}, {"shot": "click_jump"},
+  {"click": [135, 57]}, {"wait": 2500}, {"click": [640, 345]}, {"wait": 2500},
+  {"click": [950, 213]}, {"wait": 1500}, {"shot": "click_hit"}
+]}
