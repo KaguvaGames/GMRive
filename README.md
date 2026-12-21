@@ -108,6 +108,11 @@ Rive's older renderers were not used: the one for Skia is not kept up, and a sof
 
 [docs/HANDOFF.md](docs/HANDOFF.md) has the traps.
 
+## Support
+
+GMRive is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
+
 ## Licence
 
 Free, also in games that you sell. Your game's credits must have this line:
