@@ -36,6 +36,20 @@ rive_end();
 
 The [guide](docs/GUIDE.md) has every function.
 
+## When to use it
+
+**A good choice for:**
+
+- Animated characters, buttons and menus made in Rive, with their state machines and values set by the game.
+- Animations that must stay sharp at any size, as Rive draws them again on the graphics card.
+- Many moving characters: 50 took 9.1 ms a frame on an iPhone 13 and 12.2 ms on a Pixel 9.
+
+**Better with something else:**
+
+- Simple movement of sprites, such as a title that slides in: GameMaker's own Sequences need no other program or extension.
+- Lottie or SVG files: GMVector plays those, and Rive files are a different format.
+- Files from players or the internet: a few damaged test files still crashed Rive's code, so load only files you trust.
+
 ## Install
 
 Copy `source/GMRive_gml/extensions/GMRive`, `extensions/ExtensionCore` and the scripts `GMRive_API`, `GMRive_Tools`, `ExtensionCore_api` and `ExtensionCore_exports` into your project (in the IDE: Tools, Create Local Package, from the demo project). For HTML5 also the Included Files `rive.js`, `rive.wasm` and `rive_fallback.wasm`.
