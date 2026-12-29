@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_rive_colours",
+  "name":"shd_rive_colours",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Demo/Scripts.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

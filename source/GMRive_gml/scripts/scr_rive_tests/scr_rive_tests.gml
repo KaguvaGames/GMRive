@@ -880,17 +880,22 @@ function RvAutotest() constructor
     add("the demo", function(_n)
     {
         // a page every 100 frames
-        var _pages = ["menu", "hero", "health", "loading", "crowd"], _k = (_n - 1) div 100, _in = (_n - 1) mod 100, _d = obj_rive_demo;
+        var _pages = ["menu", "hero", "health", "loading", "crowd", "dragon", "dragon_eye", "dragon_wall"], _k = (_n - 1) div 100, _in = (_n - 1) mod 100, _d = obj_rive_demo;
         if (_n == 1) { if (surface_exists(surface)) surface_free(surface); rive_end(); _d.start(); _d.want = ""; }
         if (_d.waiting > 0) { frames = 1; return false; }
-        if (_k < 5)
+        if (_k < 8)
         {
-            if (_in == 1) _d.want = _pages[_k];
+            if (_in == 1 && _k < 6) _d.want = _pages[_k];
             if (_in > 4 && _d.page != undefined)
             {
                 if (_k == 1 && _in == 6) { _d.page.speed_slider.value = 90; _d.page.happy = true; rive_player_input_set(_d.page.hero, "happy", true); }
                 if (_k == 2 && _in == 80) { _d.page.hit(0); _d.page.hit(1); }
-                if (_in == 6) ok(_d.page.title != "", "page " + _pages[_k]);
+                if (_in == 6 && _k < 5) ok(_d.page.title != "", "page " + _pages[_k]);
+                if (_k == 5 && _in == 30) _d.page.fire();
+                if (_k == 5 && _in == 92) same(_d.page.flames, 1, "the dragon spits fire");
+                if (_k == 6 && _in == 5) { _d.page.go(62); _d.page.zoom = 58; }
+                if (_k == 7 && _in == 5) { _d.page.go(0.2); _d.page.zoom = 0.25; }
+                if (_k == 7 && _in == 92) same(array_length(_d.page.wall), 24, "the wall");
             }
             if (_in == 92) { ok(_d.page != undefined, "page " + _pages[_k]); _d.shot = _pages[_k]; shot_time = get_timer(); }
             // browsers and phones: somebody outside takes the picture when the line "shot" comes

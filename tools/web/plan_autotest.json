@@ -1,5 +1,5 @@
 {
- "timeout": 1200000,
+ "timeout": 2400000,
  "steps": [
   {
    "until": "RV: shot menu|exception",
@@ -37,8 +37,29 @@
    "shot": "crowd"
   },
   {
+   "until": "RV: shot dragon|exception",
+   "timeout": 900000
+  },
+  {
+   "shot": "dragon"
+  },
+  {
+   "until": "RV: shot dragon_eye|exception",
+   "timeout": 900000
+  },
+  {
+   "shot": "dragon_eye"
+  },
+  {
+   "until": "RV: shot dragon_wall|exception",
+   "timeout": 900000
+  },
+  {
+   "shot": "dragon_wall"
+  },
+  {
    "until": "RESULT=|exception",
-   "timeout": 300000
+   "timeout": 900000
   }
  ]
 }

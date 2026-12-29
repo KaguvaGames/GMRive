@@ -17,6 +17,7 @@
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[
     {"$GMIncludedFile":"","%Name":"gmrive_button.riv","CopyToMask":-1,"filePath":"datafiles","name":"gmrive_button.riv","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"gmrive_dragon.riv","CopyToMask":-1,"filePath":"datafiles","name":"gmrive_dragon.riv","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"gmrive_health.riv","CopyToMask":-1,"filePath":"datafiles","name":"gmrive_health.riv","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"gmrive_hero.riv","CopyToMask":-1,"filePath":"datafiles","name":"gmrive_hero.riv","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"gmrive_loading.riv","CopyToMask":-1,"filePath":"datafiles","name":"gmrive_loading.riv","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
@@ -56,6 +57,7 @@
     {"id":{"name":"GMRive_Tools","path":"scripts/GMRive_Tools/GMRive_Tools.yy",},},
     {"id":{"name":"scr_rive_demo","path":"scripts/scr_rive_demo/scr_rive_demo.yy",},},
     {"id":{"name":"scr_rive_tests","path":"scripts/scr_rive_tests/scr_rive_tests.yy",},},
+    {"id":{"name":"shd_rive_colours","path":"shaders/shd_rive_colours/shd_rive_colours.yy",},},
     {"id":{"name":"obj_rive_demo","path":"objects/obj_rive_demo/obj_rive_demo.yy",},},
     {"id":{"name":"rm_rive_demo","path":"rooms/rm_rive_demo/rm_rive_demo.yy",},},
   ],

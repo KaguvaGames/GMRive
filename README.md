@@ -2,6 +2,11 @@
 
 Plays [Rive](https://rive.app) animations and state machines (.riv) in GameMaker, drawn by Rive's own open source renderer.
 
+![A dragon on its treasure: the first page of the demo](docs/pictures/dragon.png)
+
+The dragon, its treasure and the whole scene are one .riv file of 164 KB, made by a script in this repository. It follows the pointer and
+breathes fire at a click. The demo's camera dives 62 times deep into its eye, and everything stays sharp.
+
 ![The demo's character, health bars, button and loading ring](docs/pictures/demo.png)
 
 **Not made, endorsed by or connected with Rive. "Rive" is a trademark of its owner.**
@@ -63,16 +68,16 @@ Copy `source/GMRive_gml/extensions/GMRive`, `extensions/ExtensionCore` and the s
 
 ## Status
 
-The self-test (2026-12-20, real phones 2026-12-22) draws in GameMaker and reads the pixels back. Thirteen pictures are compared with the ones that Rive's own web runtime draws of the same files.
+The self-test (computers and browser 2026-12-28, iOS and Android 2026-12-20, real phones 2026-12-22, before the dragon page) draws in GameMaker and reads the pixels back. Thirteen pictures are compared with the ones that Rive's own web runtime draws of the same files.
 
 | | Checks passed, failed | On | Most different picture, on average |
 |---|---|---|---|
-| Windows | 447, 0 | Intel HD Graphics 630, Direct3D 11 | 0.73 of 255 |
-| macOS | 447, 0 | Apple M1, Metal | 0.73 of 255 |
-| Linux | 447, 0 | Ubuntu 24.04 in a virtual machine, with Mesa's software OpenGL 4.5. The machine's own card stops at 4.1, which is too old for Rive | 0.73 of 255 |
+| Windows | 452, 0 | Intel HD Graphics 630, Direct3D 11 | 0.73 of 255 |
+| macOS | 452, 0 | Apple M1, Metal | 0.73 of 255 |
+| Linux | 452, 0 | Ubuntu 24.04 in a virtual machine, with Mesa's software OpenGL 4.5. The machine's own card stops at 4.1, which is too old for Rive | 0.73 of 255 |
 | iOS | 447, 0 | the simulator | 0.73 of 255 |
 | iPhone 13 | 447, 0 | a real phone, Apple A15, Metal | 0.73 of 255 |
-| HTML5 | 475, 0 | Edge without a window | 0.31 of 255 |
+| HTML5 | 480, 0 | Edge without a window | 0.31 of 255 |
 | Android | 447, 0 | Android 15 emulator, arm64, OpenGL ES 3.0 | 0.47 of 255 |
 | Pixel 9 | 447, 0 | a real phone, Android 17, Mali-G715, OpenGL ES 3.2 | 0.73 of 255 |
 

@@ -5,6 +5,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw
 from board import Board, enum, font, image, view_model
+from dragon import dragon
 from riv import File
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -252,7 +253,15 @@ def loading():
     print('gmrive_loading.riv', f.save(OUT / 'gmrive_loading.riv'))
 
 
+def dragon_file():
+    f = File()
+    f.add('Backboard')
+    dragon(f)
+    print('gmrive_dragon.riv', f.save(OUT / 'gmrive_dragon.riv'))
+
+
 button()
+dragon_file()
 hero()
 health()
 loading()
