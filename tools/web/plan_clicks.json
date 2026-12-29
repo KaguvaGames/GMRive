@@ -1,7 +1,10 @@
 {"timeout": 780000, "width": 1280, "height": 720, "steps": [
-  {"until": "Application Surface created", "timeout": 600000}, {"wait": 6000}, {"shot": "click_menu"},
-  {"click": [640, 212]}, {"wait": 2500}, {"shot": "click_hero"},
-  {"click": [1050, 435]}, {"wait": 1800}, {"click": [1050, 555]}, {"wait": 1800}, {"shot": "click_jump"},
-  {"click": [135, 57]}, {"wait": 2500}, {"click": [640, 345]}, {"wait": 2500},
-  {"click": [950, 213]}, {"wait": 1500}, {"shot": "click_hit"}
+  {"until": "Application Surface created", "timeout": 600000}, {"wait": 15000}, {"shot": "fly"},
+  {"eval": "new Promise(r=>{let n=0,t=performance.now();(function f(){n++;if(performance.now()-t<4000)requestAnimationFrame(f);else r(n/4+' frames a second')})()})"},
+  {"cdp": ["Input.dispatchMouseEvent", {"type": "mouseMoved", "x": 700, "y": 200}]}, {"wait": 1500}, {"click": [700, 200]}, {"shot": "shoot"},
+  {"click": [1109, 504]}, {"wait": 1500}, {"shot": "boost"},
+  {"click": [1067, 652]}, {"wait": 1000}, {"shot": "shield"},
+  {"cdp": ["Input.dispatchMouseEvent", {"type": "mouseMoved", "x": 300, "y": 120}]}, {"wait": 2500}, {"shot": "steer"},
+  {"wait": 12000}, {"shot": "alone"},
+  {"click": [135, 57]}, {"wait": 2500}, {"shot": "menu"}, {"click": [840, 535]}, {"wait": 4000}, {"shot": "dragon"}
 ]}

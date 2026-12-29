@@ -58,6 +58,13 @@
    "shot": "dragon_wall"
   },
   {
+   "until": "RV: shot cockpit|exception",
+   "timeout": 900000
+  },
+  {
+   "shot": "cockpit"
+  },
+  {
    "until": "RESULT=|exception",
    "timeout": 900000
   }

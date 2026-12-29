@@ -2,7 +2,13 @@
 
 Plays [Rive](https://rive.app) animations and state machines (.riv) in GameMaker, drawn by Rive's own open source renderer.
 
-![A dragon on its treasure: the first page of the demo](docs/pictures/dragon.png)
+![A spaceship's cabin: the first page of the demo](docs/pictures/cockpit.jpg)
+
+A spaceship to fly. Every screen, both round buttons, the mark on the target and the robot co-pilot are players of one .riv file of 60 KB;
+the game sets their inputs (speed, shield, danger) and draws their pictures into a 3D cabin of its own shaders. BOOST and SHIELD are pressed
+in the 3D picture, by Rive's own state machine: see `RvCockpit` in `scr_rive_cockpit`.
+
+![A dragon on its treasure: the dragon's page](docs/pictures/dragon.png)
 
 The dragon, its treasure and the whole scene are one .riv file of 164 KB, made by a script in this repository. It follows the pointer and
 breathes fire at a click. The demo's camera dives 62 times deep into its eye, and everything stays sharp.
@@ -68,16 +74,16 @@ Copy `source/GMRive_gml/extensions/GMRive`, `extensions/ExtensionCore` and the s
 
 ## Status
 
-The self-test (computers and browser 2026-12-28, iOS and Android 2026-12-20, real phones 2026-12-22, before the dragon page) draws in GameMaker and reads the pixels back. Thirteen pictures are compared with the ones that Rive's own web runtime draws of the same files.
+The self-test (Windows, macOS and browser 2026-12-29; Linux 2026-12-28, before the spaceship page; iOS and Android 2026-12-20 and real phones 2026-12-22, before the dragon and spaceship pages) draws in GameMaker and reads the pixels back. Thirteen pictures are compared with the ones that Rive's own web runtime draws of the same files.
 
 | | Checks passed, failed | On | Most different picture, on average |
 |---|---|---|---|
-| Windows | 452, 0 | Intel HD Graphics 630, Direct3D 11 | 0.73 of 255 |
-| macOS | 452, 0 | Apple M1, Metal | 0.73 of 255 |
+| Windows | 458, 0 | Intel HD Graphics 630, Direct3D 11 | 0.73 of 255 |
+| macOS | 458, 0 | Apple M1, Metal | 0.73 of 255 |
 | Linux | 452, 0 | Ubuntu 24.04 in a virtual machine, with Mesa's software OpenGL 4.5. The machine's own card stops at 4.1, which is too old for Rive | 0.73 of 255 |
 | iOS | 447, 0 | the simulator | 0.73 of 255 |
 | iPhone 13 | 447, 0 | a real phone, Apple A15, Metal | 0.73 of 255 |
-| HTML5 | 480, 0 | Edge without a window | 0.31 of 255 |
+| HTML5 | 486, 0 | Edge without a window | 0.31 of 255 |
 | Android | 447, 0 | Android 15 emulator, arm64, OpenGL ES 3.0 | 0.47 of 255 |
 | Pixel 9 | 447, 0 | a real phone, Android 17, Mali-G715, OpenGL ES 3.2 | 0.73 of 255 |
 

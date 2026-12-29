@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_rv_rock",
+  "name":"shd_rv_rock",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Demo/Scripts.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

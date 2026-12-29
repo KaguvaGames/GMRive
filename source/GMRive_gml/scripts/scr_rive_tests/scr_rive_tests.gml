@@ -880,12 +880,12 @@ function RvAutotest() constructor
     add("the demo", function(_n)
     {
         // a page every 100 frames
-        var _pages = ["menu", "hero", "health", "loading", "crowd", "dragon", "dragon_eye", "dragon_wall"], _k = (_n - 1) div 100, _in = (_n - 1) mod 100, _d = obj_rive_demo;
+        var _pages = ["menu", "hero", "health", "loading", "crowd", "dragon", "dragon_eye", "dragon_wall", "cockpit"], _k = (_n - 1) div 100, _in = (_n - 1) mod 100, _d = obj_rive_demo;
         if (_n == 1) { if (surface_exists(surface)) surface_free(surface); rive_end(); _d.start(); _d.want = ""; }
         if (_d.waiting > 0) { frames = 1; return false; }
-        if (_k < 8)
+        if (_k < 9)
         {
-            if (_in == 1 && _k < 6) _d.want = _pages[_k];
+            if (_in == 1 && (_k < 6 || _k == 8)) _d.want = _pages[_k];
             if (_in > 4 && _d.page != undefined)
             {
                 if (_k == 1 && _in == 6) { _d.page.speed_slider.value = 90; _d.page.happy = true; rive_player_input_set(_d.page.hero, "happy", true); }
@@ -896,6 +896,20 @@ function RvAutotest() constructor
                 if (_k == 6 && _in == 5) { _d.page.go(62); _d.page.zoom = 58; }
                 if (_k == 7 && _in == 5) { _d.page.go(0.2); _d.page.zoom = 0.25; }
                 if (_k == 7 && _in == 92) same(array_length(_d.page.wall), 24, "the wall");
+                if (_k == 8)
+                {
+                    var _p = _d.page;
+                    if (_in == 10) { _p.struck({ r: 2, x: 0, y: 2, z: 0 }); ok(_p.shield < 80, "a hit costs shield"); }
+                    if (_in == 20 || _in == 22)
+                    {
+                        // SHIELD, a button of Rive, is pressed through the 3D picture
+                        var _at = _p.on_picture(_p.s_charge.at.o);
+                        ok(_p.touch(_at[0] / RV_W * 2 - 1, 1 - _at[1] / RV_H * 2, _in == 20, _in == 22), "the pointer is on the button");
+                    }
+                    if (_in == 40) ok(_p.charge_ready < 1, "the button was clicked");
+                    if (_in == 41) { _p.wait = 0; _p.lock = _p.new_rock(0, 50, 6, 1.5); _p.fire(); }
+                    if (_in == 90) ok(_p.kills > 0, "the shot hits the rock");
+                }
             }
             if (_in == 92) { ok(_d.page != undefined, "page " + _pages[_k]); _d.shot = _pages[_k]; shot_time = get_timer(); }
             // browsers and phones: somebody outside takes the picture when the line "shot" comes

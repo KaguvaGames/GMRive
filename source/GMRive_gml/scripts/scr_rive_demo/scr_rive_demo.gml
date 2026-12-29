@@ -74,7 +74,7 @@ function RvPage(_title) constructor
     };
 }
 
-/// The first page: a scene of one .riv file (gmrive_dragon.riv). The pointer leads its look, a click makes it spit fire.
+/// The dragon: a scene of one .riv file (gmrive_dragon.riv). The pointer leads its look, a click makes it spit fire.
 /// Vectors have no pixels: the camera dives 62 times deep into its eye. And a wall of 25, each with its own state machine.
 function RvDragon() : RvPage("") constructor
 {
@@ -108,7 +108,7 @@ function RvDragon() : RvPage("") constructor
     film = method(self, rv_dragon_film);
 }
 
-// The functions of the first page. They run in its struct
+// The functions of the dragon's page. They run in its struct
 function rv_dragon_go(_zoom) { goal = abs(goal - _zoom) < 0.01 ? 1 : _zoom; }
 function rv_dragon_fire()
 {
@@ -263,11 +263,12 @@ function RvMenu() : RvPage("GMRive") constructor
 {
     buttons[0].clean();
     buttons = [
-        new RvButton(255, 150, 370, "Dragon", function() { obj_rive_demo.want = "dragon"; }),
+        new RvButton(255, 150, 370, "Spaceship", function() { obj_rive_demo.want = "cockpit"; }),
+        new RvButton(655, 470, 370, "Dragon", function() { obj_rive_demo.want = "dragon"; }),
         new RvButton(655, 150, 370, "Character", function() { obj_rive_demo.want = "hero"; }),
         new RvButton(255, 310, 370, "Health bars", function() { obj_rive_demo.want = "health"; }),
         new RvButton(655, 310, 370, "Loading", function() { obj_rive_demo.want = "loading"; }),
-        new RvButton(455, 470, 370, "A crowd", function() { obj_rive_demo.want = "crowd"; })];
+        new RvButton(255, 470, 370, "A crowd", function() { obj_rive_demo.want = "crowd"; })];
     static step = function(_seconds) { base_step(_seconds); };
     static draw = function()
     {

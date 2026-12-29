@@ -5,6 +5,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw
 from board import Board, enum, font, image, view_model
+from cockpit import cockpit
 from dragon import dragon
 from riv import File
 
@@ -260,7 +261,16 @@ def dragon_file():
     print('gmrive_dragon.riv', f.save(OUT / 'gmrive_dragon.riv'))
 
 
+def cockpit_file():
+    f = File()
+    f.add('Backboard')
+    font(f, 0, 'Noto', FONT)
+    cockpit(f)
+    print('gmrive_cockpit.riv', f.save(OUT / 'gmrive_cockpit.riv'))
+
+
 button()
+cockpit_file()
 dragon_file()
 hero()
 health()
