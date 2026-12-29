@@ -23,7 +23,7 @@ def extension():
     fw = lambda n, embed: {"$GMExtensionFrameworkEntry": "", "%Name": n, "embed": embed, "name": n, "resourceType": "GMExtensionFrameworkEntry", "resourceVersion": "2.0", "weakReference": False}
     proxy = [(X + '.dll', 6), ('lib%s.dylib' % X, 1), ('lib%s.so' % X, 7)]
     d = {"$GMExtension": "", "%Name": X, "androidactivityinject": None, "androidclassname": X, "androidcodeinjection": "", "androidinject": None, "androidmanifestinject": None,
-         "androidPermissions": [], "androidProps": True, "androidsourcedir": "", "author": "Kaguva Games", "classname": X, "copyToTargets": -1,
+         "androidPermissions": [], "androidProps": True, "androidsourcedir": "", "author": "Kaguva", "classname": X, "copyToTargets": -1,
          "description": "Plays Rive animations and state machines (.riv). Not made or endorsed by Rive", "exportToGame": True, "extensionVersion": "1.0.0",
          "files": [{"$GMExtensionFile": "v1", "%Name": "", "constants": [], "copyToTargets": -1, "filename": X + ".ext", "final": "rive_shutdown", "functions": [], "init": "", "kind": 4, "name": "", "origname": "",
                     "ProxyFiles": [{"$GMProxyFile": "", "%Name": n, "name": n, "resourceType": "GMProxyFile", "resourceVersion": "2.0", "TargetMask": m} for n, m in proxy],

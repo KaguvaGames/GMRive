@@ -9,7 +9,7 @@
   "androidPermissions": [],
   "androidProps": true,
   "androidsourcedir": "",
-  "author": "Kaguva Games",
+  "author": "Kaguva",
   "classname": "GMRive",
   "copyToTargets": -1,
   "description": "Plays Rive animations and state machines (.riv). Not made or endorsed by Rive",

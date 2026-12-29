@@ -132,13 +132,13 @@ Rive's older renderers were not used: the one for Skia is not kept up, and a sof
 
 ## Support
 
-GMRive is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMRive is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licence
 
 Free, also in games that you sell. Your game's credits must have this line:
 
-> Uses GMRive by Kaguva Games
+> Uses GMRive by Kaguva
 
 Give [LICENSE-THIRD-PARTY.txt](LICENSE-THIRD-PARTY.txt) with your game as well, or show its text. See [LICENSE](LICENSE).
