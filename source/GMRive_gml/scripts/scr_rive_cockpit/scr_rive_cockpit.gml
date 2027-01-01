@@ -575,6 +575,9 @@ function RvCockpit() : RvPage("") constructor
         for (var _i = 0; _i < array_length(buttons); _i++) buttons[_i].clean();
         for (var _i = 0; _i < array_length(players); _i++) rive_player_free(players[_i]);
         var _s = [sky, canvas, soft, soft2, wide, wide2, small];
+        // browsers complain in every later frame when a freed surface is still set as a texture
+        texture_set_stage(shader_get_sampler_index(shd_rv_out, "u_soft"), surface_get_texture(application_surface));
+        texture_set_stage(shader_get_sampler_index(shd_rv_out, "u_wide"), surface_get_texture(application_surface));
         for (var _i = 0; _i < array_length(_s); _i++) if (surface_exists(_s[_i])) surface_free(_s[_i]);
         vertex_delete_buffer(cabin); vertex_delete_buffer(dome); vertex_delete_buffer(stars); vertex_delete_buffer(air);
         for (var _i = 0; _i < 4; _i++) vertex_delete_buffer(forms[_i]);
@@ -609,17 +612,17 @@ function rv_line(_l, _t)
 /// The film: 24 seconds, in steps of 1/30
 function rv_cockpit_film(_t)
 {
-    var _s = 1 / 30;
+    var _s = obj_rive_demo.film_step;
     if (film_time < 0)
     {
         scripted = true;
         fly(0);
         fill();
         boost_ready = 1;
-        for (var _i = 0; _i < 20; _i++) { fly(_s); tell(_s); }
+        for (var _i = 0; _i < 20; _i++) { fly(1 / 30); tell(1 / 30); }
     }
     film_time = _t;
-    var _now = function(_a) { return abs(film_time - _a) < 1 / 60; };
+    var _now = function(_a) { return abs(film_time - _a) < obj_rive_demo.film_step * 0.5; };
     // the rocks that the film sends
     if (_now(0)) { first = new_rock(9, 112, 6, 2.3); second = new_rock(-17, 164, 7, 2.6); }
     if (_now(10.4)) third = new_rock(1.2, 98, 0.8, 3.0);
@@ -636,7 +639,7 @@ function rv_cockpit_film(_t)
     // it steers little, so that things come where they should
     turn_x = rv_line([[0, 0], [3.8, 0], [4.8, -0.55], [6.2, 0], [8, 0.35], [9.6, -0.4], [10.6, 0], [13.2, 0], [14.2, 0.35], [15.6, 0], [21, 0], [22, 0.25], [24, 0]], _t);
     turn_z = rv_line([[0, 0], [8, 0], [9, 0.3], [10.4, 0], [21, 0], [22.4, 0.2], [24, 0]], _t);
-    if (_t > 10.4 && _t < 13 && third.y > 0) { third.x *= 0.94; third.z *= 0.94; }
+    if (_t > 10.4 && _t < 13 && third.y > 0) { third.x *= power(0.94, _s * 30); third.z *= power(0.94, _s * 30); }
     // the hand that presses SHIELD
     cursor = undefined;
     if (_t > 14.7 && _t < 17.1)

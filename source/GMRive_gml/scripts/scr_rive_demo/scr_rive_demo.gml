@@ -182,6 +182,13 @@ function rv_dragon_draw()
     var _cx = lerp(585.5, 640, _k), _cy = lerp(277, 360, _k);
     var _x = RV_W / 2 - _cx * zoom, _y = RV_H / 2 - _cy * zoom, _w = 1280 * zoom, _h = 720 * zoom;
     draw_clear(#0a0a1c);
+    if (many > 0)
+    {
+        // before the layer begins: on Linux the values didn't arrive when they were set after Rive had drawn
+        shader_set(shd_rive_colours);
+        shader_set_uniform_f(u_wall, (_x - 15 * zoom) / RV_W, (_y - 15 * zoom) / RV_H, 1310 * zoom / RV_W, 750 * zoom / RV_H);
+        shader_set_uniform_f(u_much, many);
+    }
     if (rive_layer_begin(RV_W, RV_H) == RiveError.Ok)
     {
         if (zoom < 0.98) for (var _i = 0; _i < array_length(wall); _i++)
@@ -190,15 +197,9 @@ function rv_dragon_draw()
             if (_ox < RV_W && _oy < RV_H && _ox + _w > 0 && _oy + _h > 0) rive_layer_add(_o.player, _ox, _oy, _w, _h, RiveFit.Fill);
         }
         rive_layer_add(dragon, _x, _y, _w, _h, RiveFit.Fill);
-        if (many > 0)
-        {
-            shader_set(shd_rive_colours);
-            shader_set_uniform_f(u_wall, (_x - 15 * zoom) / RV_W, (_y - 15 * zoom) / RV_H, 1310 * zoom / RV_W, 750 * zoom / RV_H);
-            shader_set_uniform_f(u_much, many);
-        }
         rive_layer_end(0, 0);
-        if (many > 0) shader_reset();
     }
+    if (many > 0) shader_reset();
     if (film_time >= 0)
     {
         if (cursor != undefined) draw_cursor();
@@ -254,9 +255,9 @@ function rv_dragon_film(_t)
     cursor = undefined;
     if (_t > 9 && _t < 24.4) cursor = { x: _x, y: _y, press: max(0, 1 - abs(_t - 14.7) * 6, 1 - abs(_t - 21.6) * 6) };
     if (_t > 18.6 && zoom < 1) look(640 + (_x - 640) / zoom, 360 + (_y - 360) / zoom); else look(_x, _y);
-    if (abs(_t - 14.7) < 1 / 60 || abs(_t - 21.6) < 1 / 60) fire();
+    if (abs(_t - 14.7) < obj_rive_demo.film_step * 0.5 || abs(_t - 21.6) < obj_rive_demo.film_step * 0.5) fire();
     if (_first) for (var _i = 0; _i < 40; _i++) move(1 / 30);
-    move(1 / 30);
+    move(obj_rive_demo.film_step);
 }
 
 function RvMenu() : RvPage("GMRive") constructor
@@ -265,10 +266,12 @@ function RvMenu() : RvPage("GMRive") constructor
     buttons = [
         new RvButton(255, 150, 370, "Spaceship", function() { obj_rive_demo.want = "cockpit"; }),
         new RvButton(655, 470, 370, "Dragon", function() { obj_rive_demo.want = "dragon"; }),
-        new RvButton(655, 150, 370, "Character", function() { obj_rive_demo.want = "hero"; }),
+        new RvButton(655, 150, 370, "Cookies", function() { obj_rive_demo.want = "monster"; }),
         new RvButton(255, 310, 370, "Health bars", function() { obj_rive_demo.want = "health"; }),
-        new RvButton(655, 310, 370, "Loading", function() { obj_rive_demo.want = "loading"; }),
-        new RvButton(255, 470, 370, "A crowd", function() { obj_rive_demo.want = "crowd"; })];
+        new RvButton(655, 310, 370, "Cards", function() { obj_rive_demo.want = "cards"; }),
+        new RvButton(255, 470, 370, "A crowd", function() { obj_rive_demo.want = "party"; }),
+        new RvButton(300, 606, 250, "Character", function() { obj_rive_demo.want = "hero"; }),
+        new RvButton(730, 606, 250, "Loading", function() { obj_rive_demo.want = "loading"; })];
     static step = function(_seconds) { base_step(_seconds); };
     static draw = function()
     {

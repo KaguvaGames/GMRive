@@ -12,6 +12,8 @@ in the 3D picture, by Rive's own state machine: see `RvCockpit` in `scr_rive_coc
 
 The dragon, its treasure and the whole scene are one .riv file of 164 KB, made by a script in this repository. It follows the pointer and
 breathes fire at a click. The demo's camera dives 62 times deep into its eye, and everything stays sharp.
+Other pages: a crowd of small monsters, all of them live; monsters that follow a cookie and eat it; and cards whose names,
+numbers and colours are set from code.
 
 ![The demo's character, health bars, button and loading ring](docs/pictures/demo.png)
 
@@ -74,22 +76,22 @@ Copy `source/GMRive_gml/extensions/GMRive`, `extensions/ExtensionCore` and the s
 
 ## Status
 
-The self-test (Windows, macOS and browser 2026-12-29; Linux 2026-12-28, before the spaceship page; iOS and Android 2026-12-20 and real phones 2026-12-22, before the dragon and spaceship pages) draws in GameMaker and reads the pixels back. Thirteen pictures are compared with the ones that Rive's own web runtime draws of the same files.
+The self-test (Windows, Linux and browser 2027-01-01; macOS 2026-12-31; iOS and Android 2026-12-20 and real phones 2026-12-22, before the dragon and spaceship pages) draws in GameMaker and reads the pixels back. Thirteen pictures are compared with the ones that Rive's own web runtime draws of the same files.
 
 | | Checks passed, failed | On | Most different picture, on average |
 |---|---|---|---|
 | Windows | 458, 0 | Intel HD Graphics 630, Direct3D 11 | 0.73 of 255 |
 | macOS | 458, 0 | Apple M1, Metal | 0.73 of 255 |
-| Linux | 452, 0 | Ubuntu 24.04 in a virtual machine, with Mesa's software OpenGL 4.5. The machine's own card stops at 4.1, which is too old for Rive | 0.73 of 255 |
+| Linux | 458, 0 | Ubuntu 24.04 in a virtual machine, with Mesa's software OpenGL 4.5. The machine's own card stops at 4.1, which is too old for Rive | 0.73 of 255 |
 | iOS | 447, 0 | the simulator | 0.73 of 255 |
 | iPhone 13 | 447, 0 | a real phone, Apple A15, Metal | 0.73 of 255 |
-| HTML5 | 486, 0 | Edge without a window | 0.31 of 255 |
+| HTML5 | 486, 0 | Edge without a window, Intel Iris Xe | 0.44 of 255 |
 | Android | 447, 0 | Android 15 emulator, arm64, OpenGL ES 3.0 | 0.47 of 255 |
 | Pixel 9 | 447, 0 | a real phone, Android 17, Mali-G715, OpenGL ES 3.2 | 0.73 of 255 |
 
 The differences are at the edges of shapes, where every graphics card rounds a little differently.
 
-**Speed** (50 characters in one layer, script and Rive): 4.5 ms a frame on Windows with an Intel HD 630, 4.2 ms on an Apple M1, 9.1 ms on an iPhone 13, 12.2 ms on a Pixel 9. 200 characters take 2 to 4 ms to animate on a computer, 1.6 ms on the iPhone and 10.4 ms on the Pixel. The browser test ran without a graphics card (80 ms), so it says nothing about the speed of a real browser.
+**Speed** (50 characters in one layer, script and Rive): 4.5 ms a frame on Windows with an Intel HD 630, 4.2 ms on an Apple M1, 9.1 ms on an iPhone 13, 12.2 ms on a Pixel 9, 10.2 ms in Edge on a laptop with an Intel Iris Xe that was busy with other work. 200 characters take 2 to 4 ms to animate on a computer, 1.6 ms on the iPhone and 10.4 ms on the Pixel.
 
 ### Never tried
 

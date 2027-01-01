@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw
 from board import Board, enum, font, image, view_model
 from cockpit import cockpit
 from dragon import dragon
+from monsters import monsters
 from riv import File
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -269,12 +270,21 @@ def cockpit_file():
     print('gmrive_cockpit.riv', f.save(OUT / 'gmrive_cockpit.riv'))
 
 
+def monsters_file():
+    f = File()
+    f.add('Backboard')
+    font(f, 0, 'Noto', FONT)
+    monsters(f)
+    print('gmrive_monsters.riv', f.save(OUT / 'gmrive_monsters.riv'))
+
+
 button()
 cockpit_file()
 dragon_file()
 hero()
 health()
 loading()
+monsters_file()
 test_file()
 (OUT / 'gmrive_test.png').write_bytes(picture('png'))
 (OUT / 'gmrive_test.jpg').write_bytes(picture('jpg'))
