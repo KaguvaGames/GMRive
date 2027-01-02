@@ -4,6 +4,7 @@ precision highp float;
 // The whole sky in one picture, drawn once: clouds of gas, a planet with rings and its moon
 varying vec2 v_t;
 uniform vec3 u_sun;
+uniform float u_octaves; // always 6: a loop with an end that is not known stays a loop, and Direct3D compiles it in seconds, not in a minute
 float hash(vec3 p)
 {
     p = fract(p * 0.3183099 + vec3(0.1, 0.17, 0.13));
@@ -22,7 +23,7 @@ float fbm(vec3 p)
 {
     float a = 0.5;
     float s = 0.0;
-    for (int i = 0; i < 6; i++) { s += a * noise(p); p = p * 2.03 + 7.1; a *= 0.5; }
+    for (int i = 0; i < 6; i++) { if (float(i) >= u_octaves) break; s += a * noise(p); p = p * 2.03 + 7.1; a *= 0.5; }
     return s;
 }
 // the near place where a ray from the middle meets a ball, or -1

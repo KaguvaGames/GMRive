@@ -517,6 +517,7 @@ function RvCockpit() : RvPage("") constructor
             surface_set_target(sky);
             shader_set(shd_rv_sky);
             shader_set_uniform_f_array(shader_get_uniform(shd_rv_sky, "u_sun"), sun);
+            shader_set_uniform_f(shader_get_uniform(shd_rv_sky, "u_octaves"), 6);
             draw_surface_stretched(small, 0, 0, surface_get_width(sky), surface_get_height(sky));
             shader_reset();
             surface_reset_target();
